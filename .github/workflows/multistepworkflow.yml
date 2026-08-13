@@ -8,6 +8,8 @@ on:
     pull_request:
         branches:
             - main
+    workflow_dispatch:
+
     
 
 jobs:
@@ -26,3 +28,9 @@ jobs:
         steps:
             - name: running on pull request
               run: echo "The branch is ${{ github.ref}}"
+    on-workflow-dispatch-job:
+        if: github.event_name == 'workflow_dispatch'
+        runs-on: ubuntu-latest
+        steps:
+            - name: running on workflow dispatch
+              run: echo "this command is running on workflow dispatch"
