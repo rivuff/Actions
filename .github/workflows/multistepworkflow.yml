@@ -24,5 +24,5 @@ jobs:
         if: github.event_name == 'pull_request'
         runs-on: ubuntu-latest
         steps:
-            - name: print the branch on pull request
+            - name: running on pull request
               run: echo "The branch is ${{ github.ref}}"
