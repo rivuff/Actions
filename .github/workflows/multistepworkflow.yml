@@ -1,0 +1,28 @@
+name: "multi-step-workflow"
+
+on:
+    push:
+        branches:
+            - main
+            - test
+    pull_request:
+        branches:
+            - main
+    
+
+jobs:
+    multi-sep-job:
+        if: github.event_name == 'push'
+        runs-on: ubuntu-latest
+        steps:
+            - name: print current data
+              run: date
+            - name: print the branch on push
+              run: echo "The branch is ${{ github.ref}}"
+
+    on-pull-request-job:
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-latest
+        steps:
+            - name: print the branch on pull request
+              run: echo "The branch is ${{ github.ref}}"
