@@ -17,12 +17,12 @@ jobs:
         steps:
             - name: print current data
               run: date
-            - name: print the branch
+            - name: print the branch on push
               run: echo "The branch is ${{ github.ref}}"
 
     on-pull-request-job:
         if: github.event_name == 'pull_request'
         runs-on: ubuntu-latest
         steps:
-            - name: print the branch
+            - name: print the branch on pull request
               run: echo "The branch is ${{ github.ref}}"
