@@ -1,0 +1,16 @@
+name: "multi-step-workflow"
+
+on:
+    push:
+        branches:
+            - main
+            - test
+
+jobs:
+    multi-sep-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: print current data
+              run: date
+            - name: print the branch
+              run: echo "The branch is ${{ github.ref}}"
